@@ -1,11 +1,9 @@
 from fastapi import FastAPI
-
 app = FastAPI(
     title="SenSante API",
     description="Assistant pré-diagnostic médical pour le Sénégal",
     version="0.2.0"
 )
-
 @app.get("/health")
 def health_check():
     return {"status": "ok", "message": "SenSante API is running"}
@@ -84,3 +82,14 @@ def predict(patient: PatientInput):
         confiance=confiance,
         message=messages.get(diagnostic, "Consultez un médecin.")
     )
+
+from fastapi.middleware.cors import CORSMiddleware
+# Autoriser les requetes depuis le frontend
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    # En dev : tout accepter
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
